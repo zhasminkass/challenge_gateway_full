@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}Главная — Challenge Gateway{% endblock %}
+{% block content %}
+<section class="hero py-5">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="badge text-bg-warning mb-3">Hackathons • Olympiads • Tech Competitions</span>
+        <h1 class="display-5 fw-bold mb-3">Сайт для поиска хакатонов и соревнований</h1>
+        <p class="lead text-light-emphasis mb-4">Фильтруй по тегам, локации и формату.</p>
+        <div class="d-flex gap-3 flex-wrap">
+          <a href="#catalog" class="btn btn-primary btn-lg">Смотреть события</a>
+          <a href="/docs" class="btn btn-outline-light btn-lg">Swagger API</a>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="glass-card p-4">
+          <h5 class="mb-3">Что умеет сервис</h5>
+          <ul class="mb-0">
+            <li>Парсинг и хранение хакатонов</li>
+            <li>JWT-защита для защищённых методов</li>
+            <li>Поиск, фильтрация и пагинация</li>
+            <li>Prometheus и Grafana</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="catalog" class="container pb-5">
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <form class="row g-3" method="get" action="/">
+        <div class="col-md-4">
+          <label class="form-label">Поиск</label>
+          <input class="form-control" type="text" name="search" value="{{ search }}" placeholder="AI, cybersecurity, backend...">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Локация</label>
+          <input class="form-control" type="text" name="location" value="{{ location }}" placeholder="Online, Almaty...">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Тег</label>
+          <input class="form-control" type="text" name="tag" value="{{ tag }}" placeholder="AI, ML, CTF...">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label">Только online</label>
+          <select class="form-select" name="only_online">
+            <option value="">Все</option>
+            <option value="true" {% if only_online == true or only_online == 'true' %}selected{% endif %}>Да</option>
+            <option value="false" {% if only_online == false or only_online == 'false' %}selected{% endif %}>Нет</option>
+          </select>
+        </div>
+        <div class="col-12 d-flex gap-2">
+          <button class="btn btn-primary">Применить</button>
+          <a class="btn btn-outline-secondary" href="/">Сбросить</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    {% for hackathon in hackathons %}
+    <div class="col-md-6 col-xl-4">
+      <div class="card h-100 shadow-sm border-0 event-card">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start gap-3 mb-2">
+            <h5 class="card-title mb-0">{{ hackathon.title }}</h5>
+            {% if hackathon.is_online %}<span class="badge text-bg-success">Online</span>{% endif %}
+          </div>
+          <p class="small text-secondary mb-2">Источник: {{ hackathon.raw_source }}</p>
+          <p class="card-text">{{ hackathon.description or 'Описание будет добавлено после загрузки/обработки данных.' }}</p>
+          <div class="meta-list small">
+            <div><strong>Локация:</strong> {{ hackathon.location or '—' }}</div>
+            <div><strong>Организатор:</strong> {{ hackathon.organizer.name if hackathon.organizer else '—' }}</div>
+            <div><strong>Дедлайн:</strong> {{ hackathon.deadline or '—' }}</div>
+            <div><strong>Приз:</strong> {{ hackathon.prize or '—' }}</div>
+          </div>
+        </div>
+        <div class="card-footer bg-white border-0 pt-0 pb-3 px-3">
+          <div class="mb-3 d-flex flex-wrap gap-2">
+            {% for tag in hackathon.tags %}
+              <span class="badge rounded-pill text-bg-light border">{{ tag.name }}</span>
+            {% endfor %}
+          </div>
+          <a href="{{ hackathon.url }}" target="_blank" class="btn btn-dark w-100">Открыть</a>
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+      <div class="alert alert-info">Пока нет записей.</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

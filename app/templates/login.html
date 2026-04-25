@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Вход — Challenge Gateway{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-5">
+      <div class="card shadow border-0">
+        <div class="card-body p-4">
+          <h2 class="h4 mb-3">Вход в панель управления</h2>
+          {% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+          <form method="post" action="/login">
+            <div class="mb-3">
+              <label class="form-label">Логин</label>
+              <input class="form-control" name="username" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Пароль</label>
+              <input type="password" class="form-control" name="password" required>
+            </div>
+            <button class="btn btn-primary w-100">Войти</button>
+          </form>
+          <p class="text-secondary small mt-3 mb-0">admin / admin123</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Challenge Gateway{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body p-4">
+          <h2 class="h4 mb-3">Панель проекта</h2>
+          <p>Здесь можно управлять сервисом и использовать защищённые API-методы.</p>
+          <ol>
+            
+          </ol>
+          <a href="/docs" class="btn btn-dark">Открыть Swagger</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body p-4">
+          <h3 class="h5">Мониторинг</h3>
+          <ul class="mb-0">
+            <li>Prometheus: <a href="http://localhost:9090" target="_blank">localhost:9090</a></li>
+            <li>Grafana: <a href="http://localhost:3000" target="_blank">localhost:3000</a></li>
+            <li>Metrics: <a href="/metrics" target="_blank">/metrics</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

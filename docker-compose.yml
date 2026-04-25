@@ -1,0 +1,54 @@
+services:
+  app:
+    build: .
+    container_name: challenge-gateway-app
+    env_file:
+      - .env.example
+    environment:
+      DATABASE_URL: postgresql://challenge_user:challenge_pass@db:5432/challenge_db
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    volumes:
+      - ./app:/app/app
+      - ./alembic:/app/alembic
+      - ./tests:/app/tests
+      - ./scripts:/app/scripts
+    command: bash scripts/start.sh
+
+  db:
+    image: postgres:15
+    container_name: challenge-gateway-db
+    environment:
+      POSTGRES_USER: challenge_user
+      POSTGRES_PASSWORD: challenge_pass
+      POSTGRES_DB: challenge_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: challenge-gateway-prometheus
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    depends_on:
+      - app
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: challenge-gateway-grafana
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards
+    depends_on:
+      - prometheus
+
+volumes:
+  postgres_data:

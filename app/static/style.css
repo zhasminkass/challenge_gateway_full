@@ -1,0 +1,36 @@
+:root {
+  --bg-1: #0f172a;
+  --bg-2: #1e293b;
+  --card-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+}
+
+body {
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+  min-height: 100vh;
+}
+
+.hero {
+  background: radial-gradient(circle at top left, #334155 0%, #0f172a 55%, #020617 100%);
+  color: white;
+  margin-bottom: 2rem;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+}
+
+.event-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--card-shadow);
+}
+
+.event-card:hover {
+  transform: translateY(-4px);
+}
+
+.meta-list > div {
+  margin-bottom: 0.35rem;
+}
